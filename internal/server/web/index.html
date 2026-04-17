@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>git-doodle editor</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1>git-doodle</h1>
+    <span id="repo-info"></span>
+  </header>
+
+  <div id="toolbar">
+    <div class="tool-group">
+      <button class="tool active" data-tool="draw">Draw</button>
+      <button class="tool" data-tool="text">Text</button>
+      <button class="tool" data-tool="fill">Fill</button>
+      <button class="tool" data-tool="pattern">Pattern</button>
+    </div>
+
+    <div class="tool-group">
+      <label>Intensity:</label>
+      <div id="intensity-picker">
+        <button class="intensity" data-level="1">1</button>
+        <button class="intensity" data-level="2">2</button>
+        <button class="intensity" data-level="3">3</button>
+        <button class="intensity active" data-level="4">4</button>
+      </div>
+    </div>
+
+    <div class="tool-group" id="text-controls" style="display:none">
+      <input type="text" id="text-input" placeholder="Type text..." maxlength="20">
+      <label>Scale: <input type="range" id="scale-slider" min="1" max="3" value="1"></label>
+    </div>
+
+    <div class="tool-group" id="fill-controls" style="display:none">
+      <select id="fill-profile">
+        <option value="realistic">Realistic</option>
+        <option value="hardcore">Hardcore</option>
+        <option value="casual">Casual</option>
+        <option value="weekend">Weekend Warrior</option>
+      </select>
+      <button id="apply-fill">Apply Fill</button>
+    </div>
+
+    <div class="tool-group" id="pattern-controls" style="display:none">
+      <select id="pattern-select"></select>
+      <button id="apply-pattern">Load Pattern</button>
+    </div>
+  </div>
+
+  <div id="grid-container">
+    <div id="month-labels"></div>
+    <div id="grid-wrapper">
+      <div id="day-labels">
+        <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+      </div>
+      <div id="grid"></div>
+    </div>
+  </div>
+
+  <div id="status-bar">
+    <span id="status-cells">0 cells</span>
+    <span id="status-commits">~0 commits</span>
+    <div id="actions">
+      <button id="btn-clear">Clear</button>
+      <button id="btn-wipe" class="danger">Wipe Repo</button>
+      <button id="btn-commit" class="primary">Commit & Push</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
